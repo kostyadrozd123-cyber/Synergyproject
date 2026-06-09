@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СПРАВОЧНАЯ ИНФОРМАЦИЯ | Зона-97</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <style>
+        
+    </style>
+</head>
+<body>
+<!-- Прелоадер -->
+<div class="loader-overlay" id="loader">
+    <video class="loader-video" autoplay playsinline loop>
+        <source src="loading.mov" type="video/mp4">
+        <source src="loading.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео загрузки.
+    </video>
+</div>
+    <div class="terminal-effect">
+        
+        <header class="clearance-warning">
+            <div class="warning-header">
+                <div class="blinking">⚠️ СПРАВОЧНАЯ ИНФОРМАЦИЯ</div>
+                <div class="warning-text">Документация общего пользования. Уровень допуска УД-2 и выше.</div>
+            </div>
+        </header>
+
+        <main class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">← НАЗАД К ГЛАВНОЙ</a>
+            </nav>
+
+            <h1 class="classified-header">СПРАВОЧНАЯ ИНФОРМАЦИЯ</h1>
+            <p class="section-subtitle">КИР, САР, иерархия СБ, классификация угроз и аномалий</p>
+
+            <!-- Секция 1: КИР (Код Изоляционного Реагирования) -->
+            <section class="reference-section" id="kir">
+                <div class="reference-header" onclick="toggleSection(this)">
+                    <h2>КИР — Код Изоляционного Реагирования</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="reference-content">
+                    <p><strong>Код Изоляционного Реагирования (КИР)</strong> — протокол, используемый для сообщения о бедствии или запроса помощи после начала изоляции. КИР, как правило, содержит крайне сжатое описание ситуации, определяемое тремя значениями: номер Зоны, приоритет, класс.</p>
+                    
+                    <div class="note-box">
+                        <p><strong>Пример:</strong> «97/A/КРАСНЫЙ-ЖЁЛТЫЙ» — запрос на противодействие в Зоне 97 как минимум одной агрессивно настроенной сущности (АНС) и возможным мемагентам.</p>
+                    </div>
+                    
+                    <p>Список сотрудников, имеющих возможность подать КИР-запрос, ограничен. В частности, это: директоры Зон; ответственные за содержание сбежавшей угрозы; команды внутренней безопасности; все члены администрации. В случае побега объекта или внешнего вторжения, данные сотрудники могут подать КИР-запрос, используя специализированные стационарные линии связи.</p>
+                    
+                    <h3>Компоненты КИР:</h3>
+                    
+                    <h4>Номер Зоны:</h4>
+                    <p>Номер Зоны, в которой в данный момент разворачивается событие. Может включать несколько Зон.</p>
+                    
+                    <h4>Приоритет:</h4>
+                    <table class="priority-table">
+                        <tr>
+                            <th>Приоритет</th>
+                            <th>Время реагирования</th>
+                            <th>Описание</th>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--accent-red);">A</strong></td>
+                            <td>до 1 часа</td>
+                            <td>Наивысший приоритет. Незамедлительные действия</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: #ff6b6b;">B</strong></td>
+                            <td>до 2 часов</td>
+                            <td>Критическое реагирование</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: #ffaa00;">C</strong></td>
+                            <td>до 5 часов</td>
+                            <td>Срочное реагирование</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: #4a90e2;">D</strong></td>
+                            <td>до 24 часов</td>
+                            <td>Стандартное реагирование</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: #6c7a8a;">E</strong></td>
+                            <td>до 72 часов</td>
+                            <td>Низкий приоритет</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="warning-box">
+                        <p><strong>ВАЖНО:</strong> Приоритет может являться решающим фактором для определения необходимости использования МОГ/ММОГ либо уничтожения Зоны, и может быть использован Комитетом по Этике в качестве свидетельства в пользу уничтожения.</p>
+                    </div>
+                    
+                    <h4>Коды угроз:</h4>
+                    <div class="code-grid">
+                        <div class="code-card" style="border-left-color: #ffd700;">
+                            <div class="code-name">Жёлтый</div>
+                            <p><strong>Описание:</strong> Присутствие внутри учреждения хотя бы 1 меметической, информационной или когнитивной угрозы, с которым персонал зоны не может справиться без вмешательства МОГ.</p>
+                            <p><strong>Указания:</strong> Спокойно ожидать спасательную команду, избегая самостоятельного перемещения и разговоров. Плотно закрыть уши и глаза. Не взаимодействуйте с поражённым персоналом.</p>
+                        </div>
+                        
+                        <div class="code-card" style="border-left-color: #4169e1;">
+                            <div class="code-name">Синий</div>
+                            <p><strong>Описание:</strong> Побег полуразумного существа с интеллектом ниже человеческого.</p>
+                            <p><strong>Указания:</strong> Отсутствуют. Следуйте указаниям охраны.</p>
+                        </div>
+                        
+                        <div class="code-card" style="border-left-color: #000080;">
+                            <div class="code-name">Супер-Синий</div>
+                            <p><strong>Описание:</strong> Побег или присутствие разумного существа с интеллектом выше или сравнимым с человеческим.</p>
+                            <p><strong>Указания:</strong> Отсутствуют. Следуйте указаниям охраны.</p>
+                        </div>
+                        
+                        <div class="code-card" style="border-left-color: #2e8b57;">
+                            <div class="code-name">Зелёный</div>
+                            <p><strong>Описание:</strong> Присутствие биологической, радиационной или инфекционной опасности.</p>
+                            <p><strong>Указания:</strong> Подать КИР-запрос в Интерком, надеть защитные костюмы, изолироваться и ожидать МОГ.</p>
+                        </div>
+                        
+                        <div class="code-card" style="border-left-color: #b30202;">
+                            <div class="code-name">Красный</div>
+                            <p><strong>Описание:</strong> Присутствие угрозы, агрессивно настроенной к человеку или другим сущностям.</p>
+                            <p><strong>Указания:</strong> Подать КИР-запрос в Интерком, не контактировать и избегать угрозу, ожидать МОГ.</p>
+                        </div>
+                        
+                        <div class="code-card" style="border-left-color: #000000;">
+                            <div class="code-name">Чёрный</div>
+                            <p><strong>Описание:</strong> Присутствие НЛУ (Не Ликвидируемой Угрозы).</p>
+                            <p><strong>Указания:</strong> Любой ценой избегать противостояния. Не вступать в огневой контакт, если нет доказательств, что это поможет замедлить угрозу.</p>
+                        </div>
+                        
+                        <div class="code-card" style="border-left-color: #f0f0f0;">
+                            <div class="code-name">Белый</div>
+                            <p><strong>Описание:</strong> Нападение на внешний периметр.</p>
+                            <p><strong>Указания:</strong> КИР-запрос подается автоматически, персоналу требуется перейти в безопасное место и ждать МОГ.</p>
+                        </div>
+                        
+                        <div class="code-card" style="border-left-color: #808080;">
+                            <div class="code-name">Серый</div>
+                            <p><strong>Описание:</strong> Аналогично коду Белому, только опасность исходит изнутри зоны.</p>
+                            <p><strong>Указания:</strong> Подать КИР-запрос в Интерком, попытаться изолировать угрозу и ожидать МОГ.</p>
+                        </div>
+                        
+                        <div class="code-card" style="border-left-color: #800080;">
+                            <div class="code-name">Пурпурный</div>
+                            <p><strong>Описание:</strong> Присутствие пространственно-временной угрозы.</p>
+                            <p><strong>Указания:</strong> Подать КИР-запрос в Интерком, не контактировать с аномалией и ожидать МОГ.</p>
+                        </div>
+                        
+                        <div class="code-card" style="border-left-color: #ffffff; border: 2px solid #ffffff;">
+                            <div class="code-name">Чистый</div>
+                            <p><strong>Описание:</strong> Присутствие неизвестной угрозы.</p>
+                            <p><strong>Указания:</strong> Следовать указанию Службы безопасности.</p>
+                        </div>
+                        
+                        <div class="code-card" style="border-left-color: #e0e0e0; border: 2px solid #ffffff;">
+                            <div class="code-name">Супер-Чистый</div>
+                            <p><strong>Описание:</strong> Присутствие угрозы, которую невозможно описать.</p>
+                            <p><strong>Указания:</strong> Следовать указанию Службы безопасности.</p>
+                        </div>
+                        
+                        <div class="code-card" style="border-left-color: #8b0000;">
+                            <div class="code-name">Багровый</div>
+                            <p><strong>Описание:</strong> Возможен сценарий конца света.</p>
+                            <p><strong>Указания:</strong> Отсутствуют. Сохраняйте спокойствие и ожидайте МОГ Тета-15.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 2: САР (Системы Автоматического Реагирования) -->
+            <section class="reference-section" id="sar">
+                <div class="reference-header" onclick="toggleSection(this)">
+                    <h2>САР — Системы Автоматического Реагирования</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="reference-content">
+                    <div class="sar-card">
+                        <h4>САР-1 "Предохранитель"</h4>
+                        <p><strong>Описание:</strong> Активация боеголовок "Альфа" внутри учреждения</p>
+                        <p><strong>Указания:</strong> Как можно быстрее покинуть учреждение через гермоворота [BRAVO]</p>
+                    </div>
+                    
+                    <div class="sar-card">
+                        <h4>САР-2 "Досрочная пенсия"</h4>
+                        <p><strong>Описание:</strong> Активация боеголовок "Омега" за пределами учреждения</p>
+                        <p><strong>Указания:</strong> Отсутствуют</p>
+                    </div>
+                    
+                    <div class="sar-card">
+                        <h4>САР-3 "Злые окулисты"</h4>
+                        <p><strong>Описание:</strong> Трансляция ультразвука или громких шумов через систему вещания. Также возможное включение стробоскопов по желанию.</p>
+                        <p><strong>Указания:</strong> Лечь на землю, широко раскрыть рот, надеть наушники</p>
+                    </div>
+                    
+                    <div class="sar-card">
+                        <h4>САР-4 "Большой тостер"</h4>
+                        <p><strong>Описание:</strong> Активация Тесла-врат</p>
+                        <p><strong>Указания:</strong> Соблюдать осторожность рядом с Тесла-вратами</p>
+                    </div>
+                    
+                    <div class="sar-card">
+                        <h4>САР-5 "День закрытых дверей"</h4>
+                        <p><strong>Описание:</strong> Блокирует все двери в учреждении, блокировка идет около 2 часов, после чего САР отключается</p>
+                        <p><strong>Указания:</strong> Отсутствуют</p>
+                    </div>
+                    
+                    <div class="sar-card">
+                        <h4>САР-6 "Астма моей бабушки"</h4>
+                        <p><strong>Описание:</strong> Подача нейропарализующего газа вперемешку с разъедающим и удушающим паром.</p>
+                        <p><strong>Указания:</strong> Если вы внутри учреждения — наслаждаться последними минутами жизни или облегчить себе страдания</p>
+                    </div>
+                    
+                    <div class="sar-card">
+                        <h4>САР-7 "Тонущий корабль"</h4>
+                        <p><strong>Описание:</strong> Включение якорей реальности внутри учреждения</p>
+                        <p><strong>Указания:</strong> При появлении головных болей или повышенном давлении обратиться к ближайшему сотруднику медицинского персонала.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 3: Иерархия Службы Безопасности -->
+            <section class="reference-section" id="sb-hierarchy">
+                <div class="reference-header" onclick="toggleSection(this)">
+                    <h2>Иерархия Службы Безопасности</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="reference-content">
+                    <table class="hierarchy-table">
+                        <tr>
+                            <th>Звание</th>
+                            <th>Обязанности</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Рядовой службы безопасности</strong></td>
+                            <td>Рядовой состав СБ. Подготовлены как к НУС SCP-объектов, так и к любому роду ЧС. Несут патрульно-постовую службу на территории Фонда, обеспечивают внутреннюю безопасность учреждения.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Сержант Службы Безопасности</strong></td>
+                            <td>Младший офицерский состав СБ. Осуществляют управление малыми соединениями сотрудников СБ в своем подразделении.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Лейтенант Службы Безопасности</strong></td>
+                            <td>Старший офицерский состав СБ. В условиях рабочей смены берут под свое командование представленных сотрудников конкретного подразделения, тем самым осуществляя управленческую ячейку.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Капитан Службы Безопасности</strong></td>
+                            <td>Глава СБ определенной рабочей смены. Отвечает за внутренний распорядок и работу Службы Безопасности в определенном секторе учреждения.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Майор (Начальник) Службы Безопасности</strong></td>
+                            <td>Высший офицерский состав. Обеспечивает внутренний механизм работы определенного подразделения службы безопасности.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Подполковник Службы Безопасности</strong></td>
+                            <td>Является высшим командующим звеном СБ. Занимается любыми операциями на территории учреждения и отвечает за них. Правая рука заместителя директора по безопасности.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Заместитель директора по безопасности</strong></td>
+                            <td>Заместитель директора Зоны по вопросам безопасности. Отвечает структуру, работу, состав и обучение всей службы безопасности зоны. Входит в состав Директората учреждения.</td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Секция 4: Классификация ГОК (Гуманоидные Угрожающие Сущности) -->
+            <section class="reference-section" id="gok">
+                <div class="reference-header" onclick="toggleSection(this)">
+                    <h2>Классификация ГОК (Гуманоидные Угрожающие Сущности)</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="reference-content">
+                    <div class="type-grid">
+                        <div class="type-item" style="border-left-color: #d2b48c;">
+                            <span class="type-color">Бежевый</span>
+                            <p>Отделённая часть тела.</p>
+                        </div>
+                        <div class="type-item" style="border-left-color: #ffffff;">
+                            <span class="type-color">Белый</span>
+                            <p>До- и постродовые мутации.</p>
+                        </div>
+                        <div class="type-item" style="border-left-color: #ffd700;">
+                            <span class="type-color">Жёлтый</span>
+                            <p>Метаморф.</p>
+                        </div>
+                        <div class="type-item" style="border-left-color: #2e8b57;">
+                            <span class="type-color">Зелёный</span>
+                            <p>Скульптор реальности.</p>
+                        </div>
+                        <div class="type-item" style="border-left-color: #4b0082;">
+                            <span class="type-color">Индиго</span>
+                            <p>Киборг.</p>
+                        </div>
+                        <div class="type-item" style="border-left-color: #800080;">
+                            <span class="type-color">Пурпурный</span>
+                            <p>Эфирная проекция.</p>
+                        </div>
+                        <div class="type-item" style="border-left-color: #c0c0c0;">
+                            <span class="type-color">Серебряный</span>
+                            <p>Инфекционная угроза.</p>
+                        </div>
+                        <div class="type-item" style="border-left-color: #808080;">
+                            <span class="type-color">Серый</span>
+                            <p>Неупокоенная сущность.</p>
+                        </div>
+                        <div class="type-item" style="border-left-color: #4169e1;">
+                            <span class="type-color">Синий</span>
+                            <p>Тауматург.</p>
+                        </div>
+                        <div class="type-item" style="border-left-color: #b30202;">
+                            <span class="type-color">Красный</span>
+                            <p>Регенератор.</p>
+                        </div>
+                        <div class="type-item" style="border-left-color: #00ffff;">
+                            <span class="type-color">Циановый</span>
+                            <p>Спектральная сущность (призрак).</p>
+                        </div>
+                        <div class="type-item" style="border-left-color: #000000;">
+                            <span class="type-color">Чёрный</span>
+                            <p>Полубожество.</p>
+                        </div>
+                        
+                    </div>
+                </div>
+            </section>
+
+
+
+        </main>
+
+        <footer>
+            <div class="footer-info">
+                <p>© SCP Foundation. Справочная информация обновлена: <span class="redacted-short">22.05.2026</span></p>
+                <p class="license-note">Пока не указано иное, содержимое этой страницы распространяется по лицензии <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 3.0 License</a>.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            header.classList.toggle('collapsed');
+            content.classList.toggle('collapsed');
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛИЧНОЕ ДЕЛО | Норман Теллониус | УД-5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&family=Source+Code+Pro:wght@400;600;700&display=swap');
+
+        body {
+            background: #0a0c10;
+            color: #e6e6e6;
+            font-family: 'Source Code Pro', monospace;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Фоновый эффект */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 1px, transparent 1px, transparent 2px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Гриф секретности */
+        .clearance-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 2px solid #ff4d4d;
+            background: rgba(255, 77, 77, 0.05);
+            box-shadow: 0 0 15px rgba(255, 77, 77, 0.2);
+        }
+
+        .clearance-level {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: #ff4d4d;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; text-shadow: 0 0 5px #ff4d4d; }
+            50% { opacity: 0.6; text-shadow: none; }
+        }
+
+        .clearance-warning {
+            font-size: 0.8rem;
+            color: #a0aab5;
+            margin-top: 0.5rem;
+        }
+
+        /* Навигация */
+        .nav-back {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #2a313c;
+        }
+
+        .nav-back a {
+            color: #9b4d96;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-back a:hover {
+            color: #ff4d4d;
+        }
+
+        /* Заголовок */
+        .document-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .document-title h1 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #ff4d4d;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .document-title p {
+            color: #a0aab5;
+            font-size: 0.8rem;
+        }
+
+        /* Основные блоки */
+        .section {
+            background: rgba(18, 22, 27, 0.8);
+            border: 1px solid #2a313c;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: #1c2128;
+            padding: 1rem 1.5rem;
+            border-left: 4px solid #ff4d4d;
+            border-bottom: 1px solid #2a313c;
+        }
+
+        .section-header h2 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.3rem;
+            color: #ff4d4d;
+            letter-spacing: 1px;
+        }
+
+        .section-content {
+            padding: 1.5rem;
+        }
+
+        /* Сетка информации */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            padding: 0.5rem;
+            border-bottom: 1px dashed #2a313c;
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            color: #6c7a8a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            color: #e6e6e6;
+            font-weight: 500;
+            margin-top: 0.2rem;
+        }
+
+        .info-value.redacted {
+            color: #6c7a8a;
+            background: #1a1a1a;
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            font-style: italic;
+        }
+
+        /* Двойная колонка */
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Текст */
+        .text-block {
+            color: #a0aab5;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .text-block p {
+            margin-bottom: 1rem;
+        }
+
+        .text-block strong {
+            color: #ff4d4d;
+        }
+
+        /* Артефакты и татуировки */
+        .artifact-card {
+            background: #0a0c10;
+            border-left: 3px solid #9b4d96;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .artifact-card h4 {
+            color: #9b4d96;
+            margin-bottom: 0.5rem;
+            font-family: 'Comfortaa', cursive;
+        }
+
+        .artifact-card p {
+            font-size: 0.9rem;
+            color: #a0aab5;
+        }
+
+        /* Отчет об инциденте */
+        .incident-report {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #2a313c;
+            padding: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .incident-header {
+            color: #ff4d4d;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .incident-timeline {
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.85rem;
+            color: #9b4d96;
+            margin: 0.5rem 0;
+        }
+
+        /* Эмблема */
+        .admin-emblem {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1rem;
+        }
+
+        .admin-emblem img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            opacity: 0.7;
+        }
+
+        /* Подпись */
+        .signature {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #2a313c;
+            text-align: right;
+            font-style: italic;
+            color: #6c7a8a;
+        }
+
+        /* Цитата */
+        .quote {
+            border-left: 3px solid #ff4d4d;
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: #b0b0b0;
+            font-style: italic;
+        }
+
+        hr {
+            border-color: #2a313c;
+            margin: 1rem 0;
+        }
+
+        /* Подвал */
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid #2a313c;
+            color: #6c7a8a;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Гриф секретности -->
+        <div class="clearance-header">
+            <div class="clearance-level">⚠️ СТРОГО ОТ 4 УРОВНЯ ДОПУСКА ⚠️</div>
+            <div class="clearance-warning">Несанкционированное ознакомление с документом карается по статье 5.4.12 Устава Фонда</div>
+        </div>
+
+        <!-- Навигация -->
+        <div class="nav-back">
+            <a href="index.html">← ВОЗВРАТ К ГЛАВНОЙ СТРАНИЦЕ</a>
+        </div>
+
+        <!-- Эмблема административной службы -->
+        <div class="admin-emblem">
+            <img src="images/admin.png" alt="Административная служба">
+        </div>
+
+        <!-- Заголовок -->
+        <div class="document-title">
+            <h1>ЛИЧНОЕ ДЕЛО СОТРУДНИКА</h1>
+            <p>Директор ЗСАО №97 | Норман Теллониус</p>
+        </div>
+
+        <!-- БЛОК 1: Краткое сведение -->
+        <div class="section">
+            <div class="section-header">
+                <h2>§ 1. КРАТКОЕ СВЕДЕНИЕ</h2>
+            </div>
+            <div class="section-content">
+                <div class="info-grid">
+                    <div class="info-item"><span class="info-label">ФИО</span><span class="info-value">Теллониус Норман</span></div>
+                    <div class="info-item"><span class="info-label">Позывной</span><span class="info-value">“Полночь”</span></div>
+                    <div class="info-item"><span class="info-label">Дата рождения</span><span class="info-value">25.08.1966</span></div>
+                    <div class="info-item"><span class="info-label">УД/КП</span><span class="info-value">5 / B</span></div>
+                    <div class="info-item"><span class="info-label">Должность</span><span class="info-value">Директор ЗСАО №97</span></div>
+                    <div class="info-item"><span class="info-label">Образование</span><span class="info-value">Инженер-техник, Профессор прикладной тауматологии</span></div>
+                    <div class="info-item"><span class="info-label">Специализация</span><span class="info-value">Административная деятельность</span></div>
+                    <div class="info-item"><span class="info-label">Место работы</span><span class="info-value">ЗСАО №97</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК 2: Описание сотрудника -->
+        <div class="section">
+            <div class="section-header">
+                <h2>§ 2. ОПИСАНИЕ СОТРУДНИКА</h2>
+            </div>
+            <div class="section-content">
+                <div class="two-columns">
+                    <div>
+                        <div class="info-item"><span class="info-label">Внешний вид</span><span class="info-value">Человек, выглядящий на 30 лет, носит деловую одежду и прическу "канадка". Часто использует модифицированный СПК VII "Черный костюм" с мантией.</span></div>
+                        <div class="info-item"><span class="info-label">Психологический портрет</span><span class="info-value">Наблюдаются проблемы с контролем агрессии.</span></div>
+                        <div class="info-item"><span class="info-label">Личные вещи</span><span class="info-value">Пистолет Glock-20, амулет диаметром 8.3 см на шее из серебра, нож Bayonet, СПК VII "Черный костюм".</span></div>
+                    </div>
+                    <div>
+                        <div class="info-item"><span class="info-label">Дополнительная информация</span><span class="info-value">Превосходные навыки ведения ближнего боя, обращения с огнестрельным оружием, ножевого боя. Синий тип.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК 3: Общая информация (история) -->
+        <div class="section">
+            <div class="section-header">
+                <h2>§ 3. ОБЩАЯ ИНФОРМАЦИЯ</h2>
+            </div>
+            <div class="section-content">
+                <h3 style="color: #9b4d96; margin-bottom: 0.5rem;">3.1. История до прибытия в Фонд</h3>
+                <div class="text-block">
+                    <p>Норман родился в Баварии, г. Мюнхен в 1966 году в семье военного и медсестры. С детства проходил интенсивные физические тренировки под руководством отца. Поступил в школу с техническим уклоном. Кроме немецкого, обучался двум языкам: английскому и русскому.</p>
+                    <p>После окончания школы в 1989 году Норман поступает в Мюнхенский Технический Университет на кафедру физики. В 1991 году, по словам сотрудника, он знакомится с группой лиц и вливается в их компанию. После установления их принадлежности к СО "Длань Змея" и рейда на предполагаемое местонахождение группы лиц силами PHYSICS, GOC, были задержаны все подозреваемые, включая Теллониуса.</p>
+                    <p>Благодаря раскрывшемуся потенциалу Синего Типа Норману в 1992 году было предложено пройти учебу в МЦИЕТ. После поступления адептом на кафедру Тауматологии и окончания кафедры с отличием в 1997 году поступает на работу в научный отдел PTOLEMY, GOC.</p>
+                    <p>Поступив на работу в GOC, окончив МЦИЕТ, Теллониус вступил в команду разработки оптической системы VERITAS, отдел PTOLEMY, в 2003. После окончания разработки и участия в изучении оккультных наук в команде профессора █████ Норман был отобран в команду сотрудников для обмена опытом.</p>
+                </div>
+
+                <h3 style="color: #9b4d96; margin-bottom: 0.5rem; margin-top: 1.5rem;">3.2. История во время работы в Фонде</h3>
+                <div class="text-block">
+                    <p>Устроившись на работу в Участок 802 в 2007 году, благодаря своим знаниям и инициативе был назначен на должность Капитана исследования оккультных наук Исландского подразделения. По собственной инициативе и в связи с хорошими отзывами сотрудников о его опыте Теллониус вступает в Бета-777 "Копье Гекаты".</p>
+                    <p>На протяжении 7 лет сотрудник временно отбыл под прямое руководство Тильды Мусс в Зону ██ для прохождения дальнейшей подготовки и службы в рядах Бета-777. После отставки сотрудник обучал тауматургов в различных учреждениях Фонда на протяжении 6 лет. В 2020 году сотрудник поступает на работу в не так давно созданную Зону 97.</p>
+                    <p>С 2017 года субъект официально покинул Глобальную Оккультную Коалицию. Сотрудник еще числится в рядах профессоров МЦИЕТ и периодически ведет преподавательскую деятельность в университете, обучая, в том числе, сотрудников отдела прикладной тауматургии Фонда. В связи с его связями в ГОК и университете субъект пользуется помощью некромантов Коалиции и использует некоторые их технологии по сей день.</p>
+                    <p><strong>В связи с гибелью директора Зоны 97 в 2023 году в ходе инцидента, связанного с нападением СО "Повстанцы Хаоса" на учреждение, Теллониус был назначен на должность директора учреждения до тех пор, пока не найдется достойная замена.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК 4: Отчет об инциденте -->
+        <div class="section">
+            <div class="section-header">
+                <h2>§ 4. ПРИКРЕПЛЕННЫЕ МАТЕРИАЛЫ</h2>
+            </div>
+            <div class="section-content">
+                <div class="incident-report">
+                    <div class="incident-header">ОТЧЕТ ОБ ИНЦИДЕНТЕ №2513-97</div>
+                    <div>УЧАСТОК №97 | Дата: 2023.07.25 | Место: ЗСАО №97</div>
+                    <hr>
+                    <p><strong>Описание инцидента:</strong> Во время массового НОУС объектов УВС 97 произошел инцидент, приведший к перемещению особи 939-██ в офисный сектор. Особь уничтожила около 13 сотрудников, ожидавших эвакуации в безопасных местах. Особь ранила или уничтожила несколько сотрудников СБ комендантского отряда, получив некоторые слабые повреждения.</p>
+                    <p>Профессор Норман, заполучив оружие малого калибра, попытался отвлечь особь от директора УВС 97 и был ранен особью в кисть и запястье. После уничтожения ГР, прибывшей на ВОУС других объектов, особи 939, Норман покинул офисный сектор, направившись к оружейной. Раздобыв оружие (AR-15 с увеличенным магазином и бронебойными боеприпасами) и несколько гранат (3 ОФ и 2 светошумовых), Норман направился обратно в офисный сектор.</p>
+                    
+                    <div class="incident-timeline">15:23 — Сотрудник, используя небольшой кусок веревки, мастерит незамысловатую растяжку из светошумовой гранаты.</div>
+                    <div class="incident-timeline">15:27 — Сотрудник производит 2 выстрела в потолок, привлекая особь 939.</div>
+                    <div class="incident-timeline">15:28 — Особь задевает растяжку. Норман падает на пол, укрываясь от взрыва. После оглушения особи сотрудник кидает связку ОФ гранат в 1 метре от особи, попутно убегая за стену. Через 3 секунды раздается взрыв. Особь 939 ранена, задняя левая лапа оторвана, пасть повреждена. Особь прекращает движение.</div>
+                    <div class="incident-timeline">15:30 — Сотрудник приближается к еще живой особи и производит 20 выстрелов, засунув оружие в пасть особи. После этого он "заимствует" гранату у мертвого сотрудника ГР, срывает чеку, кидает в пасть особи и прячется за стену. Особь разрывается на 5 крупных кусков.</div>
+                    <div class="incident-timeline">15:41 — Сотрудник покидает сектор вслед за новоприбывшей ГР.</div>
+                    
+                    <p>После окончания процедуры расследования сотруднику была выдана официальная похвала от директора учреждения и премия в 20 тысяч долларов США.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК 5: Изучение артефактов и татуировок -->
+        <div class="section">
+            <div class="section-header">
+                <h2>§ 5. АРТЕФАКТЫ И ТАТУИРОВКИ</h2>
+            </div>
+            <div class="section-content">
+                <div class="artifact-card">
+                    <h4>Артефакт №289</h4>
+                    <p>Артефакт представляет собой амулет диаметром 8.3 см, созданный с использованием серебра. На амулете субъект выгравировал руны для накопления ЭВА, которое субъект ежедневно направляет в амулет, нося его с собой. Амулет способен накапливать энергию, сопоставимую по размерам с трехдневной нормой тауматурга 2 стадии. Энергию носитель артефакта может использовать для заклинаний, "поглощая" ее из артефакта. Артефакт-накопитель средней мощности, энергии хватает для единоразовой аппортации объекта массой вплоть до 90 кг на расстояние 1349 км. Расстояние и масса объекта обратно пропорциональны.</p>
+                </div>
+                
+                <div class="artifact-card">
+                    <h4>Татуировка №1</h4>
+                    <p>Основная татуировка покрывает 70% тела субъекта. "Началом" служит стандартная татуировка GOC для защиты от прямых тауматургических воздействий. Дальнейшие дополнения, покрывающие остальную часть татуировки, способны отражать воздействия зеленого типа вплоть до 97 юмов на протяжении 2 минут (с использованием ЭВА, в том числе из артефакта 289). Количество юмов и время действия обратно пропорциональны.</p>
+                </div>
+                
+                <div class="artifact-card">
+                    <h4>Татуировка №2</h4>
+                    <p>Субъект обладает двумя татуировками в виде магических кругов, заранее заготовленных для возможного нанесения неожиданного удара противнику.</p>
+                    <p><strong>Левая кисть:</strong> татуировка способна нагревать воздух до температуры 1423 градуса Цельсия продолжительностью до 13 секунд. Нагрев воздуха производит пламя, которое, по рассказу субъекта, призвано отвлечь зеленого/красного типа либо поджечь его, чтобы впоследствии нанести серию неожиданных ударов разными способами. Используется для причинения болезненных ударов, которые отвлекут внимание противника.</p>
+                    <p><strong>Левая рука:</strong> вторая татуировка способна воспроизводить электричество вплоть до 2112 вольт. Из-за сбоя в круге, вызванного шрамом на кисти, после попытки исправления татуировки напряжение вызывается при непосредственном контакте с поверхностью на протяжении 0.47 секунды.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Подпись -->
+        <div class="signature">
+            Директор Учреждения ___________________
+            <div style="margin-top: 0.5rem; font-size: 0.7rem;">[подпись]</div>
+        </div>
+
+        <footer>
+            <p>© SCP Foundation. Личное дело сотрудника. Уровень допуска УД-5.</p>
+            <p>Документ верифицирован: blacksparrow.aic | Дата последнего обновления: ██.██.20██</p>
+        </footer>
+    </div>
+</body>
+</html>
